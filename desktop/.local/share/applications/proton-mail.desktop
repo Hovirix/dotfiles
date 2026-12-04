@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Proton Mail
+Exec=chromium --app=https://mail.proton.me
+Icon=proton-mail
+Terminal=false

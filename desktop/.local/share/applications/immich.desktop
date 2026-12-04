@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Immich
+Exec=chromium --app=https://immich.hovirix.dev
+Icon=immich
+Terminal=false

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Mail Archiver
+Exec=chromium --app=https://mail-archiver.hovirix.dev
+Icon=mail-archiver
+Terminal=false

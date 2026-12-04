@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=OpenEmail
+Exec=chromium --app=https://app.open.email
+Icon=open-email
+Terminal=false
