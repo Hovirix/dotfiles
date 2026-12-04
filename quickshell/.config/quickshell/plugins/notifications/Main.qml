@@ -12,7 +12,6 @@ NotificationServer {
     property int criticalTimeout: 4000
     required property string focusedMonitor
     property string targetMonitor: ""
-    required property var apps
     property var arrivalOrder: ({})
     property int sequence: 0
     readonly property var groups: {
@@ -72,9 +71,6 @@ NotificationServer {
                 function onHintsChanged() {
                     lifetime.update.restart();
                 }
-                function onActionsChanged() {
-                    lifetime.update.restart();
-                }
                 function onClosed() {
                     delete root.arrivalOrder[lifetime.modelData.id];
                 }
@@ -95,37 +91,7 @@ NotificationServer {
         notifications: root
     }
 
-    function activate(notification: Notification): string {
-        var action = notification.actions.find(function (action) {
-            return action.identifier === "default";
-        });
-        try {
-            if (action) {
-                action.invoke();
-                return "activated";
-            }
-            var url = Utils.firstUrl(notification.summary + "\n" + notification.body);
-            if (url && Qt.openUrlExternally(url))
-                return "activated";
-            var entry = DesktopEntries.heuristicLookup(Utils.iconName(notification.desktopEntry) || notification.appName);
-            if (entry && apps.focusExisting(entry))
-                return "activated";
-            return "dismissed";
-        } catch (error) {
-            console.warn("Could not activate notification:", error);
-            return "dismissed";
-        } finally {
-            if (trackedNotifications.indexOf(notification) >= 0)
-                notification.dismiss();
-        }
-    }
-
-    function activateNewest(): string {
-        if (!groups.length)
-            return "none";
-        return activate(groups[0].notification);
-    }
-
+    // Chromium requires this capability to use the native notification service.
     actionsSupported: true
     bodyMarkupSupported: true
     imageSupported: true

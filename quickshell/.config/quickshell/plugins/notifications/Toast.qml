@@ -109,7 +109,7 @@ Ui.Panel {
                 elide: Text.ElideRight
                 font.pixelSize: Theme.fontSizeBody
                 maximumLineCount: 4
-                text: Utils.render(root.notification.body)
+                text: Utils.render(root.notification.body, root.notification.appName, root.notification.desktopEntry)
                 textFormat: Text.StyledText
                 visible: text !== ""
                 width: parent.width

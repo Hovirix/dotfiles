@@ -100,9 +100,7 @@ ShellRoot {
         actionIcon: "é"
     }
     Notifications.Main {
-        id: notifications
         focusedMonitor: compositor.focusedMonitor
-        apps: apps
     }
     Reminder.Main {
         id: reminder
@@ -128,9 +126,6 @@ ShellRoot {
         target: "shell"
         function battery(): void {
             batteryService.showStatus();
-        }
-        function activateNotification(): string {
-            return notifications.activateNewest();
         }
         function audio(): void {
             popup.toggle(audioPlugin.panel);

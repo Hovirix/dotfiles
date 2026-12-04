@@ -136,14 +136,14 @@ function escapeText(text) {
         .replace(/>/g, "&gt;");
 }
 
-function render(body) {
+function render(body, appName, desktopEntry) {
+    var text = decode(body);
+    if (/^(?:chromium|google chrome|chrome)$/i.test(appName || "") ||
+        /^(?:chromium|google-chrome|chrome)(?:[-_.]|$)/i.test(desktopEntry || "")) {
+        text = text.replace(/^(?:https?:\/\/)?[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}(?::[0-9]+)?(?:\/[^\s<>]*)?[ \t]*(?:\r?\n|<br\s*\/?>)[ \t]*(?:\r?\n|<br\s*\/?>)/i, "");
+    }
     // Escape first; only attribute-free formatting is restored, never images.
-    return escapeText(
-        decode(body).replace(
-            /^web\.whatsapp\.com[ \t]*(?:\r?\n|<br\s*\/?>)(?:\s|<br\s*\/?>)*/i,
-            "",
-        ),
-    )
+    return escapeText(text)
         .replace(
             /&lt;(\/?)(b|i|u|s|strong|em)&gt;/gi,
             function (_, close, tag) {
@@ -159,15 +159,6 @@ function render(body) {
             },
         )
         .replace(/\r?\n/g, "<br/>");
-}
-
-function firstUrl(text) {
-    var matches = decode(text).match(/https?:\/\/[^\s<>"']+/gi) || [];
-    for (var i = 0; i < matches.length; i++) {
-        var url = safeUrl(matches[i].replace(/[.,;:!?)\]}'"]+$/, ""));
-        if (url) return url;
-    }
-    return "";
 }
 
 function duration(urgency, low, normal, critical) {
