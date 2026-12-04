@@ -10,4 +10,4 @@ description: Create or modify Quickshell plugins in this repository.
 3. Core owns window geometry, screen limits, and navigation. Reuse `core/SearchLayout.qml`, `ui/`, and `Theme.qml`; don't duplicate sizing or override panel geometry in plugins.
 4. Match the existing design: Catppuccin Mocha Peach accent, no animations or visible scrollbars. Keep selection visible and scrollable. Support keyboard navigation, Enter, and Escape without intercepting normal text editing or IME.
 5. Use QML/JS for state. Use `backend.sh` and existing system tools only when needed; validate input, handle failures, coalesce slow writes, and preserve hardware calibration.
-6. Edit canonical files and preserve symlinks. Install new files with Stow `--no-folding`. Review the diff and run relevant checks unless declined; don't operate hardware, schedule actions, or capture screenshots without authorization.
+6. Edit canonical files and preserve symlinks. Install new files with Stow. Review the diff and run relevant checks unless declined; don't operate hardware, schedule actions, or capture screenshots without authorization.

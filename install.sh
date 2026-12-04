@@ -22,6 +22,8 @@ if [[ -f ssh/.ssh/config ]]; then
     chmod 600 ssh/.ssh/config
 fi
 
-stow --no-folding -t "$HOME" ./*/
+for dir in */; do
+    stow -t "$HOME" -S "${dir%/}"
+done
 
 printf '%s\n' "Dotfiles installed."
