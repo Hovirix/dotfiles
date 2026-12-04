@@ -1,3 +1,5 @@
-timeout 150 'hx-lock'
-timeout 300 'hx-suspend'
+timeout 180 'brightnessctl --class=backlight --save set 10%' resume 'brightnessctl --class=backlight --restore'
+timeout 240 'hx-lock'
+timeout 300 'mmsg get all-monitors | jq -r ".monitors[].name" | xargs -r -I {} mmsg dispatch sleep_monitor,{}' resume 'mmsg get all-monitors | jq -r ".monitors[].name" | xargs -r -I {} mmsg dispatch wakeup_monitor,{}'
+timeout 600 'systemctl suspend'
 before-sleep 'hx-lock'
